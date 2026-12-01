@@ -1,0 +1,19 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: jiance-docs
+spec:
+  enabled: true
+  requires: ">=2.26.0"
+  author:
+    name: sanfuhualv
+    website: https://blog.sanfuhualv.com/docs
+  logo: logo.svg
+  displayName: 简册文档
+  description: 面向软件与插件的 Halo 文档中心，支持多产品空间、分级目录、Markdown 与可视化编辑、草稿发布、附件上传及主题适配。
+  homepage: https://github.com/sanfuhualv/halo-plugin-jiance-docs#readme
+  repo: https://github.com/sanfuhualv/halo-plugin-jiance-docs
+  issues: https://github.com/sanfuhualv/halo-plugin-jiance-docs/issues
+  license:
+    - name: GPL-3.0
+      url: https://www.gnu.org/licenses/gpl-3.0.html

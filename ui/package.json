@@ -1,0 +1,26 @@
+{
+  "name": "jiance-docs-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run test && vue-tsc --noEmit && vite build && vite build --config vite.reader.config.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "dev": "vite --config vite.reader.config.ts --host 127.0.0.1",
+    "check": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@halo-dev/richtext-editor": "2.26.0",
+    "@halo-dev/ui-shared": "2.26.0",
+    "dompurify": "3.4.17",
+    "highlight.js": "11.11.1",
+    "marked": "18.2.0",
+    "vue": "3.5.41"
+  },
+  "devDependencies": {
+    "@halo-dev/ui-plugin-bundler-kit": "2.26.0",
+    "@vitejs/plugin-vue": "6.0.8",
+    "typescript": "6.0.3",
+    "vite": "8.2.2",
+    "vue-tsc": "3.3.10"
+  }
+}

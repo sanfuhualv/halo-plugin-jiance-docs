@@ -1,0 +1,53 @@
+plugins {
+    id 'java'
+    id 'io.freefair.lombok' version '9.8.2'
+    id 'run.halo.plugin.devtools' version '0.8.0'
+}
+
+group = 'run.halo.jiance'
+repositories { mavenCentral() }
+dependencies {
+    implementation platform('run.halo.tools.platform:plugin:2.26.0')
+    compileOnly 'run.halo.app:api'
+    testImplementation 'run.halo.app:api'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'io.projectreactor:reactor-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+test { useJUnitPlatform() }
+halo { version = '2.27.3' }
+tasks.named('generatePluginComponentsIdx') {
+    notCompatibleWithConfigurationCache('Uses the plugin component scanner')
+}
+
+tasks.register('buildUi', Exec) {
+    workingDir 'ui'
+    commandLine System.getProperty('os.name').toLowerCase().contains('windows') ? 'npm.cmd' : 'npm', 'run', 'build'
+    inputs.dir('ui/src')
+    inputs.dir('ui/tests')
+    inputs.files('ui/package.json', 'ui/package-lock.json', 'ui/index.html', 'ui/tsconfig.json',
+        'ui/vite.config.ts', 'ui/vite.reader.config.ts')
+    outputs.dirs('ui/build/dist', 'ui/build/site')
+}
+tasks.register('copyUi', Sync) {
+    from 'ui/build/dist'
+    into layout.buildDirectory.dir('resources/main/ui')
+    dependsOn processResources, buildUi
+}
+classes.dependsOn copyUi
+tasks.register('copySite', Sync) {
+    from 'ui/build/site'
+    into layout.buildDirectory.dir('resources/main/site')
+    dependsOn processResources, buildUi
+}
+classes.dependsOn copySite
+
+// The active theme can override this template; otherwise use the standalone reader.
+tasks.register('copyReaderTemplate', Copy) {
+    from('ui/build/site/index.html') { rename { 'jiance-docs.html' } }
+    into layout.buildDirectory.dir('resources/main/templates')
+    dependsOn processResources, buildUi
+}
+classes.dependsOn copyReaderTemplate
